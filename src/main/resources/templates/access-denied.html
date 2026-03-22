@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truy cập bị từ chối</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<div class="container mt-5">
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">403 - Không có quyền</h4>
+        <p>Bạn không có quyền thực hiện hành động này. Vui lòng đăng nhập bằng tài khoản có quyền ADMIN.</p>
+    </div>
+    <a th:href="@{/}" class="btn btn-primary">Quay lại</a>
+</div>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

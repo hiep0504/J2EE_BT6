@@ -11,7 +11,7 @@
 
 <div class="container mt-4">
     <h2 class="mb-4">Danh sách sản phẩm</h2>
-    <a th:href="@{/products/new}" class="btn btn-primary mb-3">Create New Product</a>
+    <a th:href="@{/products/new}" class="btn btn-primary mb-3" sec:authorize="hasRole('ADMIN')">Create New Product</a>
 
     <table class="table table-striped table-hover">
         <thead>
@@ -35,12 +35,12 @@
             <td th:text="${product.price}">0</td>
             <td th:text="${product.category != null ? product.category.name : '-'}">Category</td>
             <td>
-                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary btn-sm">Edit</a>
-                <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">Delete</a>
+                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary btn-sm" sec:authorize="hasRole('ADMIN')">Edit</a>
+                <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger btn-sm" sec:authorize="hasRole('ADMIN')" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">Delete</a>
             </td>
         </tr>
         <tr th:if="${#lists.isEmpty(products)}">
-            <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào. <a th:href="@{/products/new}">Tạo sản phẩm mới</a></td>
+            <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào. <a th:href="@{/products/new}" sec:authorize="hasRole('ADMIN')">Tạo sản phẩm mới</a></td>
         </tr>
         </tbody>
     </table>
